@@ -1,0 +1,117 @@
+{
+ "site_url": "https://mxiteam.github.io/MXI-Heft/",
+ "files": {
+  ".nojekyll": {
+   "bytes": 0,
+   "sha1": "da39a3ee5e6b"
+  },
+  "assets/1011ai.svg": {
+   "bytes": 7297,
+   "sha1": "d390706c4c1a"
+  },
+  "assets/apple-touch-icon.png": {
+   "bytes": 5095,
+   "sha1": "d3a1fe9fdb62"
+  },
+  "assets/favicon-32.png": {
+   "bytes": 1272,
+   "sha1": "e5b4984212e0"
+  },
+  "assets/favicon.svg": {
+   "bytes": 5003,
+   "sha1": "2ccf4d6c011a"
+  },
+  "assets/fig/architecture.png": {
+   "bytes": 458618,
+   "sha1": "bcc59af5f9e1"
+  },
+  "assets/fig/bolt-v11-poster.jpg": {
+   "bytes": 151319,
+   "sha1": "a3f6e12bb2cb"
+  },
+  "assets/fig/cover-wide.png": {
+   "bytes": 1003615,
+   "sha1": "d5714e04d77b"
+  },
+  "assets/fig/fig1-intent.png": {
+   "bytes": 194741,
+   "sha1": "c545d485c9f2"
+  },
+  "assets/fig/flywheel-demo-poster.jpg": {
+   "bytes": 147449,
+   "sha1": "c97fc541c0f4"
+  },
+  "assets/fig/flywheel-en.png": {
+   "bytes": 502197,
+   "sha1": "dbaad9a2ae23"
+  },
+  "assets/fig/many-poster.jpg": {
+   "bytes": 262995,
+   "sha1": "6901aef9cb5f"
+  },
+  "assets/og.jpg": {
+   "bytes": 146372,
+   "sha1": "d4a9a80d59d1"
+  },
+  "css/art.css": {
+   "bytes": 19250,
+   "sha1": "9f78f0b964e5"
+  },
+  "css/nordic.css": {
+   "bytes": 17744,
+   "sha1": "b416a412f42d"
+  },
+  "css/paper.css": {
+   "bytes": 26693,
+   "sha1": "c249bbd5558e"
+  },
+  "css/style.css": {
+   "bytes": 37712,
+   "sha1": "962217ec2b25"
+  },
+  "index.html": {
+   "bytes": 25937,
+   "sha1": "4c1a628c9eb5"
+  },
+  "js/art.js": {
+   "bytes": 7230,
+   "sha1": "b0d7dfd1fff6"
+  },
+  "js/charts.js": {
+   "bytes": 39283,
+   "sha1": "6cbd59392558"
+  },
+  "js/config.js": {
+   "bytes": 464,
+   "sha1": "621b08471a64"
+  },
+  "js/data.js": {
+   "bytes": 12951,
+   "sha1": "58b5a988c82c"
+  },
+  "js/main.js": {
+   "bytes": 17208,
+   "sha1": "5eeffbbd6c5d"
+  },
+  "js/nordic.js": {
+   "bytes": 1602,
+   "sha1": "d9f8d821023c"
+  },
+  "js/objects.js": {
+   "bytes": 56330,
+   "sha1": "e8e1e25e633f"
+  },
+  "media/bolt-v11.mp4": {
+   "bytes": 41991716,
+   "sha1": "dd7c16406bee"
+  },
+  "media/flywheel-demo-en.mp4": {
+   "bytes": 28851716,
+   "sha1": "bec5d835e263"
+  },
+  "media/many.mp4": {
+   "bytes": 41855817,
+   "sha1": "33b6b177dda5"
+  }
+ }
+}

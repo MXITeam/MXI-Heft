@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heft · Outcome-Driven Dexterous Control from Incomplete Intents</title>
+<meta name="description" content="Heft is one tactile policy for a dexterous hand, trained and judged by what happens to the object, so that it completes what the intent leaves out: contact, finger motion, a fresh object state.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 字体不挡首屏：Google Fonts 连不上（如中国大陆）时先用后备字体出页面，连上了再换 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=STIX+Two+Text:ital@0;1&display=swap"></noscript>
+<link rel="icon" href="assets/favicon.svg?v=2ccf4d6c" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=e5b49842" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=d3a1fe9f">
+<meta name="theme-color" content="#e2eaf6">
+<!-- 分享卡片。og:image 和 og:url 要绝对地址：tools/build_pages.py --site-url 打包时补全 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heft">
+<meta property="og:title" content="MXI-Heft: Outcome-Driven Dexterous Control from Incomplete Intents">
+<meta property="og:description" content="One tactile policy for a dexterous hand that completes what an intent leaves out, trained and judged by what happens to the object. arXiv:2612.44851.">
+<meta property="og:image" content="https://mxiteam.github.io/MXI-Heft/assets/og.jpg">
+<meta property="og:url" content="https://mxiteam.github.io/MXI-Heft/">
+<link rel="canonical" href="https://mxiteam.github.io/MXI-Heft/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heft: one policy, a discrete action code, model-based RL and a tactile decoder, trained on 31,914 references of 1,521 objects.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css?v=962217ec">
+<link rel="stylesheet" href="css/nordic.css?v=b416a412">
+<link rel="stylesheet" href="css/paper.css?v=c249bbd5">
+<link rel="stylesheet" href="css/art.css?v=9f78f0b9">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="co" href="#top" aria-label="1011 AI"><svg viewBox="0 0 480.6 86.1" aria-hidden="true"><use href="assets/1011ai.svg?v=d390706c#logo" width="480.6" height="86.1"/></svg></a>
+  <i class="sep" aria-hidden="true"></i>
+  <a class="brand" href="#top" aria-label="Heft home">
+    <b>Heft</b>
+  </a>
+  <nav aria-label="Chapters">
+    <a href="#ch1"><b>01</b><span>Intent</span></a>
+    <a href="#ch2"><b>02</b><span>Method</span></a>
+    <a href="#ch3"><b>03</b><span>Results</span></a>
+    <a href="#ch4"><b>04</b><span>Analysis</span></a>
+    <a href="#ch5"><b>05</b><span>Given less</span></a>
+    <a href="#ch6"><b>06</b><span>Data</span></a>
+  </nav>
+  <div class="acts">
+    <a class="arxiv" data-link="arxiv" href="https://arxiv.org/abs/2612.44851" target="_blank" rel="noopener">arXiv <span class="arr">↗</span></a>
+    <a class="cta" href="#cite">Cite</a>
+  </div>
+</header>
+
+<!-- ═════════════ Hero：论文首页的封面卡 ═════════════ -->
+<section class="sec light hero cover-hero" id="top">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="eyebrow" data-in style="--d:.05s"><b>MXI-Heft</b> arXiv preprint · 2026</p>
+      <h1>
+        <span class="l" data-in style="--d:.15s">Outcome-driven dexterous control</span>
+        <span class="l" data-in style="--d:.27s">from incomplete intents.</span>
+      </h1>
+      <div class="hero-row">
+        <div>
+          <p class="sub" data-in style="--d:.45s"><b>Heft</b>: one tactile policy that completes what a dexterous intent leaves out.</p>
+          <div class="paper" data-in style="--d:.75s">
+            <a data-link="arxiv" href="https://arxiv.org/abs/2612.44851" target="_blank" rel="noopener"><span class="k">ARXIV 2612.44851</span><span class="t">MXI-Heft: Outcome-Driven Dexterous Control from Incomplete Intents</span><span class="arr">↗</span></a>
+            <p>Yang Li<sup>*</sup>, Wenyuan Sheng<sup>*</sup>, Hao Zhou, Zhehan Li, Feng Yan, Lin Ma, Chao Yang<small>* Equal contribution</small></p>
+          </div>
+        </div>
+        <div class="btns" data-in style="--d:.6s">
+          <a class="btn solid" data-link="pdf" href="https://arxiv.org/pdf/2612.44851" target="_blank" rel="noopener">Paper <span class="arr">↗</span></a>
+          <a class="btn" data-link="code" href="#" target="_blank" rel="noopener">Code <span class="soon">Coming soon</span></a>
+          <a class="btn" href="#ch3">Results <span class="ar">↓</span></a>
+        </div>
+      </div>
+    </div>
+    <figure class="cover" data-in style="--d:.5s">
+      <img src="assets/fig/cover-wide.png?v=d5714e04" width="2400" height="1039" alt="Heft: one policy for all intents, a discrete action code of 16 dimensions by 16 levels, model-based RL with backpropagation through 32 imagined steps, and a tactile decoder that closes the loop at 50 Hz. A stream of hand outlines grows from left to right, each holding a different object; trained on 31,914 references of 1,521 objects.">
+    </figure>
+  </div>
+</section>
+
+<!-- ═════════════ Abstract ═════════════ -->
+<section class="sec light pad abstract" id="abstract">
+  <div class="wrap">
+    <div class="abs">
+      <div>
+        <p class="eyebrow rv">Abstract</p>
+        <div class="abs-text rv" style="--i:1">
+          <p>A dexterous intent never says how the fingers should touch the object, often leaves out the finger motion, and refers to an object state that arrives late and with error. We train and judge a controller by what happens to the object, so that it completes what the intent leaves out.</p>
+          <p>Heft is one tactile policy. It encodes the intent as a discrete action code and closes the loop at every step from proprioception and touch. A world model that predicts the contact force on every hand link is used only in training.</p>
+        </div>
+      </div>
+      <figure class="abs-reel" id="fig-teaser">
+        <div class="fig rv-media">
+          <video data-src="media/many.mp4?v=33b6b177" poster="assets/fig/many-poster.jpg?v=6901aef9" preload="none" muted loop playsinline aria-label="Heft on Sharpa Wave hands: grasping and in-hand manipulation of many objects"></video>
+        </div>
+      </figure>
+    </div>
+
+    <div class="stats strip" data-stats>
+      <p class="eyebrow rv">939 held-out references · Sharpa Wave · simulation</p>
+      <!-- 由 js/charts.js 从 data.js 填入 -->
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ 01 Incomplete intents ═════════════ -->
+<section class="sec light pad" id="ch1">
+  <div class="numeral" aria-hidden="true"><span>01</span></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <p class="eyebrow rv"><b>01</b> Incomplete intents</p>
+        <h2 class="rv-title">An intent is incomplete.<br><span class="dim">Judge the object.</span></h2>
+      </div>
+      <p class="lede rv" style="--i:2">Retargeted human motion and learned planners give the motion of the hand and the object. Use the reference without obeying it: keep the wrist and object motion, complete the rest.</p>
+    </div>
+
+    <ol class="gaps">
+      <li class="rv"><span class="n">Never given</span><b>Contact</b><p>Which fingers support the object, how hard they press and how support shifts.</p></li>
+      <li class="rv" style="--i:1"><span class="n">Often missing</span><b>Finger motion</b><p>Fingers hide each other in capture; retargeted fingers break contact if replayed verbatim.</p></li>
+      <li class="rv" style="--i:2"><span class="n">Stale, noisy</span><b>Object state</b><p>Perception refreshes the object less often than the hand is controlled.</p></li>
+    </ol>
+
+    <figure class="fig bare gloss rv-media">
+      <img src="assets/fig/fig1-intent.png?v=c545d485" width="1888" height="930" alt="Left: for a Sharpa hand picking up a pen, the intended pen tilt is given, the finger trajectory is optional, and the object state arrives only every 16 to 50 steps with error, while touch and joint positions arrive at every step. Right: completion rate on held-out references for Heft, Heft-C and Dexify given the full intent, no finger trajectory, or a stale, noisy state." loading="lazy">
+      <i class="sheen" aria-hidden="true"></i>
+    </figure>
+    <figcaption class="figcap"><b>Fig. 1.</b> What the controller is given, and how often it completes. Left: the object and wrist are given, the finger trajectory is optional (dashed), the object state arrives every 16 to 50 steps with error, touch and joints at every step. Completion is judged on the object over the 1&nbsp;s after the last frame. Right: completion rate on held-out references.</figcaption>
+
+    <div class="ladder" data-ladder>
+      <p class="eyebrow rv">Three criteria per trial</p>
+      <ol>
+        <li class="rv"><span class="n">SR-MT</span><b>Tracking</b><p>Hand and object follow the reference: mean object error ≤ 3 cm / 30°, plus fingertip and keypoint bounds. The criterion of retargeting.</p></li>
+        <li class="rv" style="--i:1"><span class="n">ND</span><b>No drop</b><p>The grasp is never lost, including during the 1 s hold.</p></li>
+        <li class="rv us" style="--i:2"><span class="n">CR</span><b>Completion rate</b><p>Only the object: no failure, and for 1 s after the reference ends it stays within 2 cm and 20° of its final pose.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ 02 Method ═════════════ -->
+<section class="sec light pad" id="ch2">
+  <div class="numeral" aria-hidden="true"><span>02</span></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <p class="eyebrow rv"><b>02</b> Heft</p>
+        <h2 class="rv-title">One policy, every intent.<br><span class="dim">Learned in a world model.</span></h2>
+      </div>
+      <p class="lede rv" style="--i:2">One policy grasps, transports, places and reorients objects in hand, trained on 31,914 references of 1,521 objects. The reference acts as a prompt.</p>
+    </div>
+
+    <ol class="four">
+      <li class="rv"><span class="n">Code</span><b>Discrete action code</b><p>The intent reaches the fingers only through 16 dims × 16 levels (FSQ), so they can deviate from the command or work without one.</p></li>
+      <li class="rv" style="--i:1"><span class="n">Feedback</span><b>Tactile decoder</b><p>Reads proprioception and touch at every step and closes the contact loop at 50&nbsp;Hz.</p></li>
+      <li class="rv" style="--i:2"><span class="n">Learning</span><b>Model-based RL</b><p>Backpropagates through 32 steps imagined in a world model that predicts the force on every hand link.</p></li>
+      <li class="rv" style="--i:3"><span class="n">Objective</span><b>Judged on the object</b><p>The return is defined on the object and continues 1&nbsp;s after the reference ends.</p></li>
+    </ol>
+
+    <div class="method">
+      <figure class="arch">
+        <div class="fig bare rv-media">
+          <a href="assets/fig/architecture.png?v=bcc59af5" target="_blank" rel="noopener" title="Open full size"><img src="assets/fig/architecture.png?v=bcc59af5" width="2400" height="1510" alt="Overview of Heft. Top, deployed: the encoder E maps the intent to an FSQ code; the decoder reads the code and the history and sets the finger targets and a wrist offset. Bottom, training only: E and D learn through rollouts imagined in the world model W, with touch computed from its predicted forces." loading="lazy"></a>
+        </div>
+        <figcaption class="figcap"><b>Fig. 2.</b> Top, deployed: the encoder <i>E</i> maps the intent <i>g<sub>t</sub></i> to an FSQ code <i>z<sub>t</sub></i>; the decoder reads <i>z<sub>t</sub></i> and the history <i>h<sub>t</sub></i> and sets the finger targets (<i>D<sub>a</sub></i>) and a wrist offset (<i>D<sub>w</sub></i>). Bottom, training only: <i>E</i> and <i>D</i> learn through rollouts imagined in the world model <i>W</i>, with touch computed from its predicted forces.</figcaption>
+      </figure>
+      <div class="facts rv" style="--i:2">
+        <div class="zcode" aria-label="16-dimensional discrete action code">
+          <div class="cells" data-z></div>
+          <div class="lab"><b>z</b> · action code · 16 dims × 16 levels (FSQ)</div>
+        </div>
+        <dl>
+          <dt>Hand</dt><dd>Sharpa Wave, 22 finger joints + wrist</dd>
+          <dt>Control</dt><dd>50 Hz, absolute joint targets</dd>
+          <dt>Wrist</dt><dd>offset ≤ 10 cm / 1 rad, PD at 8 Hz</dd>
+          <dt>Touch</dt><dd>16 regions: 3 per finger, palm</dd>
+          <dt>Object</dt><dd>pose error to <i>E</i>, 64 points to <i>D</i></dd>
+          <dt>History</dt><dd>300 ms, 15 frames</dd>
+          <dt>Data</dt><dd>31,914 references, 1,521 objects</dd>
+          <dt>Checkpoint</dt><dd>216M environment steps</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ 03 Results：给全意图 ═════════════ -->
+<section class="sec light pad" id="ch3">
+  <div class="numeral" aria-hidden="true"><span>03</span></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <p class="eyebrow rv"><b>03</b> Given the full intent</p>
+        <h2 class="rv-title">Behind on tracking.<br><span class="dim">Ahead on completion.</span></h2>
+      </div>
+      <p class="lede rv" style="--i:2">Same references and physics for every method. 939 held-out references: 176 in-hand, 763 transport. Heft and Dexify: mean of three training seeds, four evaluations each. MuJoCo Warp.</p>
+    </div>
+
+    <div class="filters rv" role="group" aria-label="Evaluation split">
+      <span class="cap">References</span>
+      <div class="mtabs" data-split>
+        <button class="on" data-v="held_out">Held-out · 939</button><button data-v="seen">Seen · 1,013</button>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <figure class="chart rv" data-chart="slope" aria-label="Tracking, no drop and completion rate for four methods"></figure>
+      <aside class="notes rv" style="--i:2" data-notes></aside>
+    </div>
+
+    <div class="tbl rv" data-table="main"></div>
+
+    <div class="sub-head">
+      <h3 class="rv">The ranking flips</h3>
+      <p class="rv" style="--i:1">Judged on hand and object loosely, Dexify passes more. Judged on the object alone, tighter and then after the motion, the order reverses.</p>
+    </div>
+    <figure class="chart rv" data-chart="ladder" aria-label="Share of held-out references passing each criterion, from tracking to completion, for Heft and Dexify, by regime"></figure>
+
+    <div class="sub-head">
+      <h3 class="rv">In-hand and transport</h3>
+      <p class="rv" style="--i:1">In-hand: the wrist is fixed and the fingers reorient the object. Transport: the wrist moves and the fingers keep the grasp.</p>
+    </div>
+    <figure class="chart rv" data-chart="regimes" aria-label="Heft against Dexify by regime"></figure>
+  </div>
+</section>
+
+<!-- ═════════════ 04 What completion relies on ═════════════ -->
+<section class="sec light pad" id="ch4">
+  <div class="numeral" aria-hidden="true"><span>04</span></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <p class="eyebrow rv"><b>04</b> What completion relies on</p>
+        <h2 class="rv-title">Deviate from the command.<br><span class="dim">Feel the contact.</span></h2>
+      </div>
+      <p class="lede rv" style="--i:2">Test-time changes to the trained policy: force its fingers to follow the command, switch off touch, change the physics.</p>
+    </div>
+
+    <div class="ana two first">
+      <div>
+        <span class="k rv">Forced to follow</span>
+        <h3 class="rv">Fingers pass the command through</h3>
+        <p class="rv" style="--i:1">Finger targets replaced by the command 100&nbsp;ms ahead. In-hand completion collapses; transport barely moves.</p>
+        <div class="mtabs rv" style="--i:2" data-fc-metric><button class="on" data-v="CR">CR</button><button data-v="SR-MT">SR-MT</button></div>
+        <figure class="chart rv" style="--i:2" data-chart="followcmd" aria-label="Completion rate with the policy's finger targets and with command-following finger targets"></figure>
+      </div>
+      <div>
+        <span class="k rv">Touch and physics</span>
+        <h3 class="rv">Without touch, less in hand</h3>
+        <p class="rv" style="--i:1">Without touch, Heft holds the object instead of reorienting it. A heavier object or halved friction leaves the lead in place.</p>
+        <div class="mtabs rv" style="--i:2" data-pt-reg><button data-v="all">All</button><button class="on" data-v="in_hand">In-hand</button><button data-v="transport">Transport</button></div>
+        <figure class="chart rv" style="--i:2" data-chart="perturb" aria-label="Completion rate under changed physics and sensing for Heft, Heft without touch, and Dexify"></figure>
+      </div>
+    </div>
+
+    <div class="sub-head">
+      <h3 class="rv">With an agent on top</h3>
+      <p class="rv" style="--i:1">Skydive, a high-level agent, plans the motion, looks once a second and sets the next target. Heft feels the bolt through the fingertips and adjusts the fingers 50 times a second. Same scene, same intent, one run each.</p>
+    </div>
+    <figure class="fig dark-fig rv-media">
+      <video data-start="2.4" data-src="media/bolt-v11.mp4?v=dd7c1640" poster="assets/fig/bolt-v11-poster.jpg?v=a3f6e12b" preload="none" muted loop playsinline aria-label="Screwing a bolt into a block: the high-level model alone against the high-level model with Heft"></video>
+    </figure>
+    <figcaption class="figcap"><b>Screwing a bolt into a block.</b> Left: the high-level model alone drops the bolt and never gets it into the hole, after 12 interventions. Right: with Heft as low-level control, no interventions; the bolt is threaded and screwed in. Heft was never trained on this bolt.</figcaption>
+  </div>
+</section>
+
+<!-- ═════════════ 05 Given less ═════════════ -->
+<section class="sec light pad" id="ch5">
+  <div class="numeral" aria-hidden="true"><span>05</span></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <p class="eyebrow rv"><b>05</b> Given less</p>
+        <h2 class="rv-title">No finger trajectory.<br><span class="dim">A stale, noisy state.</span></h2>
+      </div>
+      <p class="lede rv" style="--i:2">Remove the finger trajectory at test time, or give the object state only every 16 to 50 steps and with error. Touch and joints stay current.</p>
+    </div>
+
+    <div class="ana two first">
+      <div>
+        <span class="k rv">No finger trajectory</span>
+        <h3 class="rv">Wrist and object only</h3>
+        <p class="rv" style="--i:1">In hand, Heft barely notices. Overall it still completes more than Dexify given the full intent; grasping from the table still benefits from a finger trajectory.</p>
+        <div class="mtabs rv" style="--i:2" data-nf-metric><button class="on" data-v="CR">CR</button><button data-v="SR-MT">SR-MT</button><button data-v="ND">ND</button></div>
+        <figure class="chart rv" style="--i:2" data-chart="nofinger" aria-label="Full intent against intent without finger trajectory, for Heft and Dexify"></figure>
+      </div>
+      <div>
+        <span class="k rv">Stale, noisy state</span>
+        <h3 class="rv">Train on the state you will get</h3>
+        <p class="rv" style="--i:1">Trained on a fresh state, Heft tolerates neither staleness nor noise. Heft-C, trained on both, keeps most of its completion; in-hand precision under such states remains open.</p>
+        <div class="mtabs rv" style="--i:2" data-ch-metric><button class="on" data-v="CR">CR</button><button data-v="SR-MT">SR-MT</button><button data-v="ND">ND</button></div>
+        <figure class="chart rv" style="--i:2" data-chart="chunked" aria-label="Completion with the state refreshed every step or every 16 to 50 steps, with and without pose noise, for Heft and Heft-C"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ 06 Data ═════════════ -->
+<section class="sec light pad" id="ch6">
+  <div class="numeral" aria-hidden="true"><span>06</span></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <p class="eyebrow rv"><b>06</b> Data</p>
+        <h2 class="rv-title">Human motion is the intent.<br><span class="dim">The reference is a prompt.</span></h2>
+      </div>
+      <p class="lede rv" style="--i:2">31,914 references of 1,521 objects from nine sources. Trackers convert retargeted motion offline; Heft takes the reference online, as the intent.</p>
+    </div>
+
+    <figure class="chart rv" data-chart="sources" aria-label="Training references by source: share of clips and sampling share"></figure>
+    <div class="split rv" data-split-map></div>
+
+    <div class="duo">
+      <figure class="fig bare rv-media">
+        <a href="assets/fig/flywheel-en.png?v=dbaad9a2" target="_blank" rel="noopener" title="Open full size"><img src="assets/fig/flywheel-en.png?v=dbaad9a2" width="2000" height="1598" alt="Dexterous data flywheel: hand–object trajectory extraction and asset pairing, generalist control and physics simulation, uniform sampling and retraining" loading="lazy"></a>
+      </figure>
+      <div>
+        <figure class="fig dark-fig rv-media">
+          <video data-src="media/flywheel-demo-en.mp4?v=bec5d835" poster="assets/fig/flywheel-demo-poster.jpg?v=c97fc541" preload="none" muted loop playsinline aria-label="Self-recorded spoon-and-bowls clip turned into simulated interactions"></video>
+        </figure>
+        <p class="figcap"><b>Data flywheel, beyond the paper.</b> Ego video → hand–object motion → matched simulation assets → executed by Heft → retrained on what verifies. Above: one self-recorded spoon-and-bowls clip, matched to XDen-1K-SIM and SimReady assets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Limitations · Citation ═════════════ -->
+<footer class="sec light pad foot" id="end">
+  <div class="wrap">
+    <div class="limits" id="limits">
+      <p class="eyebrow rv">Limitations and next steps</p>
+      <h3 class="rv">All results are in simulation. <span class="dim">The real hand comes next.</span></h3>
+      <div class="road rv" style="--i:2">
+        <div class="track"><i></i><span class="dot"></span></div>
+        <ol>
+          <li class="done"><span class="n">Now</span><h3>Simulation</h3><p>Sharpa Wave, recorded references. Trained on one hand; runs on both, including simple two-hand tasks.</p></li>
+          <li><span class="n">Next</span><h3>A physical hand</h3><p>Object points from perception instead of the simulator.</p></li>
+          <li><span class="n">Next</span><h3>Live upper-level sources</h3><p>VLA and world action models that output hand and object motion.</p></li>
+          <li><span class="n">Next</span><h3>Wider tests</h3><p>Physics changed in training, object-only goals, ablations of each component.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="grid" id="cite">
+      <div>
+        <p class="eyebrow rv">Citation</p>
+        <p class="closing rv">Judged by the object,<br><span class="dim">not by the trajectory.</span></p>
+        <p class="rv" style="--i:2">Code and models are coming soon.</p>
+        <div class="btns rv" style="--i:3"><a class="btn" data-link="arxiv" href="https://arxiv.org/abs/2612.44851" target="_blank" rel="noopener">arXiv <span class="arr">↗</span></a><a class="btn" data-link="contact" data-optional href="#" target="_blank" rel="noopener">Contact <span class="arr">↗</span></a></div>
+      </div>
+      <pre class="bib rv" style="--i:2"><button type="button" data-copy>Copy</button>@article{li2026mxiheft,
+  title   = {{MXI-Heft}: Outcome-Driven Dexterous
+             Control from Incomplete Intents},
+  author  = {Li, Yang and Sheng, Wenyuan and
+             Zhou, Hao and Li, Zhehan and Yan, Feng
+             and Ma, Lin and Yang, Chao},
+  journal = {arXiv preprint arXiv:2612.44851},
+  year    = {2026}
+}</pre>
+    </div>
+    <div class="endline">
+      <a class="co" href="#top" aria-label="1011 AI"><svg viewBox="0 0 480.6 86.1" aria-hidden="true"><use href="assets/1011ai.svg?v=d390706c#logo" width="480.6" height="86.1"/></svg><span>© 2026 1011 AI</span></a>
+      <span class="mono" data-snapshot>Numbers from arXiv:2612.44851v1</span>
+      <a href="#top">Back to top <span class="arr">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" role="tooltip" aria-hidden="true"></div>
+
+<script src="js/config.js?v=621b0847"></script>
+<script src="js/data.js?v=58b5a988"></script>
+<script src="js/objects.js?v=e8e1e25e"></script>
+<script src="js/main.js?v=5eeffbbd"></script>
+<script src="js/nordic.js?v=d9f8d821"></script>
+<script src="js/charts.js?v=6cbd5939"></script>
+<script src="js/art.js?v=b0d7dfd1"></script>
+</body>
+</html>
